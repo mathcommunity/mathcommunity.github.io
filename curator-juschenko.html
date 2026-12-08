@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thompson's group F is nonamenable — Math Community</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='22' fill='%23000000'/%3E%3Cpath d='M52 56 L68 56 L100 121 L132 56 L148 56 L100 154 Z' fill='%23e31d76'/%3E%3Cpath d='M80 82 L120 82 L116 91 L84 91 Z' fill='%23e31d76'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+.serif{font-family:'Spectral','Iowan Old Style','Palatino Linotype',Georgia,serif}
+html{background:#000000;color-scheme:dark}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif}
+a{color:#e31d76;text-decoration:underline;text-decoration-color:rgba(227,29,118,0.5);text-decoration-thickness:1px;text-underline-offset:0.18em}
+a:visited{color:#e31d76;text-decoration-color:rgba(227,29,118,0.5)}
+a:hover,a:visited:hover{color:#00b3dc;text-decoration-color:#00b3dc}
+.nav a{color:#CCCCCC;font-size:0.9375rem;line-height:2.2;display:inline-block;text-decoration:none}
+.nav a:hover{color:#00b3dc;text-decoration:underline;text-decoration-color:#00b3dc}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#00b3dc 50%,transparent);max-width:1120px;margin:3.5rem auto 0;opacity:0.3}
+.foot{max-width:1120px;margin:3.5rem auto 0;padding:1.5rem 1.5rem 0;border-top:1px solid rgba(0,179,220,0.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem 2rem;font-size:0.875rem;line-height:1.5;color:#8C8C8C}
+.foot a{color:#e31d76}
+.foot a:hover{color:#00b3dc}
+*{box-sizing:border-box}
+body{color:#CCCCCC;line-height:1.6;padding-bottom:3rem}
+.top{max-width:1120px;margin:auto;padding:1.25rem 1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:#ccc!important}
+.brand span{font-size:1.375rem;font-weight:500}
+.nav{display:flex;gap:1.5rem}
+main{max-width:1120px;margin:auto;padding:3rem 1.5rem 0}
+.breadcrumb{font-size:.875rem;margin:0 0 1.75rem}
+h1{font-family:'Spectral',Georgia,serif;font-size:3rem;line-height:1.12;font-weight:500;letter-spacing:-.015em;margin:0 0 1.5rem}
+.curator{font-size:1.125rem;margin:0}
+.paper-links{font-size:.9375rem;margin:1rem 0 0}
+section{margin-top:2.75rem}
+h2{font-family:'Spectral',Georgia,serif;font-size:1.5rem;font-weight:500;color:#00b3dc;line-height:1.25;margin:0 0 1.25rem}
+.deliverables{list-style:none;counter-reset:deliverable;padding:0;margin:0}
+.deliverables li{counter-increment:deliverable;display:grid;grid-template-columns:1.5rem 1fr 10rem;gap:.75rem;padding:1rem 0;border-bottom:1px solid rgba(0,179,220,.2);align-items:baseline}
+.deliverables li::before{content:counter(deliverable);font-family:'Spectral',Georgia,serif;font-size:1.5rem;color:#e31d76}
+.deliverables p{margin:0;font-size:1.0625rem}
+.date{font-size:.9375rem;color:#aaa;text-align:right}
+.date.completed{color:#00b3dc}
+.detail{font-size:.9375rem!important;margin-top:.35rem!important;color:#aaa}
+.rule{margin-top:3rem}
+.updates{margin-top:3rem}
+.entry{max-width:790px;padding:0 0 2rem}
+.entry-meta{font-size:.875rem;color:#999;margin:0 0 .75rem}
+h3{font-family:'Spectral',Georgia,serif;font-size:1.75rem;font-weight:500;line-height:1.3;margin:0 0 1rem;color:#ccc}
+.entry p{font-size:1.0625rem;margin:0 0 1rem}
+.invitation{border-left:2px solid #e31d76;padding:.2rem 0 .2rem 1.25rem;margin:1.5rem 0}
+.invitation p{margin:0}
+.entry h4{font-size:1rem;color:#00b3dc;font-weight:500;margin:1.5rem 0 .5rem}
+.foot{margin-top:1rem}
+a:focus-visible{outline:2px solid #00b3dc;outline-offset:5px}
+@media(max-width:640px){main{padding-top:2rem}h1{font-size:2rem}.nav{gap:.75rem}.nav a{font-size:.8rem}.brand span{font-size:1.15rem}.deliverables li{grid-template-columns:1.5rem 1fr;gap:.25rem .75rem}.date{grid-column:2;text-align:left}.entry h3{font-size:1.5rem}}
+.nav{align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top" style="max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.5rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; position: relative; z-index: 1">
+<a href="https://mathcommunity.github.io/" style="display: inline-flex; align-items: center; gap: 0.75rem; color: #CCCCCC; text-decoration: none">
+<svg width="36" height="36" viewBox="0 0 200 200" role="img" aria-label="Math Community" style="display: block; flex: none">
+<rect x="0" y="0" width="200" height="200" rx="22" fill="#0b0f11"></rect>
+<path d="M52 56 L68 56 L100 121 L132 56 L148 56 L100 154 Z" fill="#e31d76"></path>
+<path d="M80 82 L120 82 L116 91 L84 91 Z" fill="#e31d76"></path>
+</svg>
+<span class="serif" style="font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: #CCCCCC">Math Community</span>
+</a>
+<nav class="nav" aria-label="Site">
+<a href="https://mathcommunity.github.io/oai-math-revised/">Catalogue</a>
+<a href="https://github.com/mathcommunity">GitHub</a>
+</nav>
+</header>
+<main>
+<p class="breadcrumb"><a href="https://mathcommunity.github.io/oai-math-revised/">← Paper catalogue</a></p>
+<h1>Thompson's group F is nonamenable</h1>
+<p class="curator"><strong>Curator:</strong> Kate Juschenko</p>
+<p class="paper-links"><strong>Family 248 · Group Theory</strong> · <a href="https://mathcommunity.github.io/oai-math-revised/#family-248">View in catalogue</a> · <a href="compare-thompson-f.html">Compare AI vs Human proof</a></p>
+
+<section aria-labelledby="deliverables-title">
+<h2 id="deliverables-title">Deliverables</h2>
+<ol class="deliverables">
+<li>
+<p>Human-authored exposition of the proof of nonamenability of Thompson's group F.<br>
+<span class="detail"><a href="https://arxiv.org/abs/2612.04474">arXiv:2612.04474</a> — "A note on non-amenability of Thompson's group F"</span></p>
+<span class="date completed">December 2, 2026</span>
+</li>
+</ol>
+</section>
+
+<div class="rule"></div>
+
+<section class="updates" aria-labelledby="updates-title">
+<h2 id="updates-title">Curator's updates</h2>
+<article class="entry" id="arxiv-submission">
+<p class="entry-meta"><time datetime="2026-12-02">December 2, 2026</time> · Kate Juschenko</p>
+<h3>arXiv submission</h3>
+<p>Posted <a href="https://arxiv.org/abs/2612.04474">"A note on non-amenability of Thompson's group F"</a> to the arXiv. This 3-page note provides a streamlined exposition of OpenAI's proof, adapting the recursive Hilbert-space argument to finite subsets and extensively amenable actions.</p>
+<p>The main result shows that the action F ↷ X = Z[1/2] ∩ [0, 1] is not extensively amenable. Since every action of an amenable group is extensively amenable, F is nonamenable—resolving a long-standing open problem in group theory first considered by Richard Thompson and popularized by Ross Geoghegan.</p>
+<p>This note was developed primarily through interactions with ChatGPT.</p>
+</article>
+<article class="entry" id="initial-entry">
+<p class="entry-meta"><time datetime="2026-12-07">December 7, 2026</time> · Kate Juschenko</p>
+<h3>Initial entry</h3>
+<p>This page will record progress on the deliverables above and collect links to documents produced in connection with OpenAI's proof that Thompson's group F is nonamenable.</p>
+<div class="invitation"><p>If you have written, or know of, any document produced in connection with this paper—including notes, corrections, alternative proofs, generalizations, or related papers—please reach out. I welcome contributions from anyone and will add links to this page so that others can find and build on the work.</p></div>
+</article>
+</section>
+
+</main>
+
+<footer class="foot"><span>Math Community · Paper curation</span><span><a href="https://mathcommunity.github.io/">About the initiative</a> · <a href="https://github.com/mathcommunity">GitHub</a></span></footer>
+
+</body>
+</html>
